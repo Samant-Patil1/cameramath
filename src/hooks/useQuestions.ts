@@ -5,7 +5,10 @@ import { filterQuestions, type QuestionFilters } from '../lib/filters';
 export function useQuestions(filters: QuestionFilters = {}) {
   const filtered = useMemo(() => filterQuestions(questions, filters), [filters]);
   const years = useMemo(
-    () => Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort((a, b) => b - a) as number[],
+    () =>
+      Array.from(new Set(questions.map((q) => q.year).filter((y): y is number => typeof y === 'number'))).sort(
+        (a, b) => b - a
+      ),
     []
   );
   return { questions: filtered, allQuestions: questions, years };
