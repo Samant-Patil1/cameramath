@@ -21,3 +21,16 @@ describe('filterQuestions', () => {
     expect(result.every((q) => q.chapterId === 'algebra')).toBe(true);
   });
 });
+
+describe('filterQuestions more', () => {
+  it('filters by year', () => {
+    const result = filterQuestions(questions, { year: 2024 });
+    expect(result.every((q) => q.year === 2024)).toBe(true);
+  });
+
+  it('filters by search term', () => {
+    const result = filterQuestions(questions, { search: 'tower' });
+    expect(result.length).toBe(1);
+    expect(result[0].topicId).toBe('heights-distances');
+  });
+});
