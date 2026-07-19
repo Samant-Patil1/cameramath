@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 
 export const sphereSolver: TopicSolver = (text) => {
   const match = text.match(/radius\s*(?:of\s*)?sphere\s*(?:is|=)?\s*(\d+(?:\.\d+)?)/i);

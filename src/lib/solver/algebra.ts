@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 
 export const quadraticSolver: TopicSolver = (text) => {
   const match = text.match(/(\d*)x\^2\s*([+-]?)\s*(\d*)x\s*([+-]?)\s*(\d+)\s*=\s*0/);

@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 
 export const meanSolver: TopicSolver = (text) => {
   const nums = text.match(/-?\d+(?:\.\d+)?/g)?.map(Number);

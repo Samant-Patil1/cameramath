@@ -1,6 +1,6 @@
 import { classify } from '../classifier';
 import { getTopicName } from '../filters';
-import type { SolverInput, SolverResult, TopicSolver } from './types';
+import type { SolverResult, TopicSolver } from './types';
 import { gstSolver } from './commercial';
 import { quadraticSolver } from './algebra';
 import { sphereSolver } from './mensuration';

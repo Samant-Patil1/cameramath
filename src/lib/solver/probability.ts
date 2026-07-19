@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 
 export const dieSolver: TopicSolver = (text) => {
   if (!/die|dice/i.test(text)) return null;

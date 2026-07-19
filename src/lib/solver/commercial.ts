@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 import { evaluate } from 'mathjs';
 
 export const gstSolver: TopicSolver = (text) => {

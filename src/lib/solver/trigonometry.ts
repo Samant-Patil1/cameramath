@@ -1,4 +1,4 @@
-import type { TopicSolver, SolverResult } from './types';
+import type { TopicSolver } from './types';
 
 export const heightDistanceSolver: TopicSolver = (text) => {
   const distMatch = text.match(/(\d+(?:\.\d+)?)\s*m\s*away|distance\s*(?:is|=)?\s*(\d+(?:\.\d+)?)/i);
