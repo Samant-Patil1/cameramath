@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Trash2 } from 'lucide-react';
 import { getSavedExplanations, deleteExplanation } from '../lib/storage';
+import { classify } from '../lib/classifier';
 import ExplanationView from '../components/ExplanationView';
 import type { CameraExplanation } from '../types';
 
@@ -25,23 +26,26 @@ export default function SavedScreen() {
         </p>
       ) : (
         <div className="space-y-6">
-          {saved.map((explanation) => (
-            <div key={explanation.id} className="relative">
-              <button
-                onClick={() => handleDelete(explanation.id)}
-                className="absolute top-2 right-2 text-slate-500 hover:text-red-400"
-                aria-label="Delete explanation"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
-              <img
-                src={explanation.imageDataUrl}
-                alt="Saved problem"
-                className="w-32 h-auto rounded-lg border border-slate-800 mb-2"
-              />
-              <ExplanationView explanation={explanation} />
-            </div>
-          ))}
+          {saved.map((explanation) => {
+            const { chapterId, topicId } = classify(explanation.recognizedText);
+            return (
+              <div key={explanation.id} className="relative">
+                <button
+                  onClick={() => handleDelete(explanation.id)}
+                  className="absolute top-2 right-2 text-slate-500 hover:text-red-400"
+                  aria-label="Delete explanation"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+                <img
+                  src={explanation.imageDataUrl}
+                  alt="Saved problem"
+                  className="w-32 h-auto rounded-lg border border-slate-800 mb-2"
+                />
+                <ExplanationView explanation={explanation} chapterId={chapterId} topicId={topicId} />
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

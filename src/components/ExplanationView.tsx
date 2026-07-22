@@ -1,10 +1,18 @@
+import { useState } from 'react';
 import type { CameraExplanation } from '../types';
+import { getVisualizer } from '../lib/visualizer/dispatch';
 
 interface ExplanationViewProps {
   explanation: CameraExplanation;
+  chapterId?: string;
+  topicId?: string;
 }
 
-export default function ExplanationView({ explanation }: ExplanationViewProps) {
+export default function ExplanationView({ explanation, chapterId, topicId }: ExplanationViewProps) {
+  const [showVisual, setShowVisual] = useState(false);
+  const visual = chapterId && topicId ? getVisualizer(chapterId, topicId) : undefined;
+  const VisualComponent = visual?.component;
+
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 mt-4">
       <h2 className="text-lg font-bold mb-2">{explanation.topic}</h2>
@@ -25,6 +33,26 @@ export default function ExplanationView({ explanation }: ExplanationViewProps) {
           {explanation.marksDistribution}
         </p>
       </div>
+      {VisualComponent && (
+        <>
+          <button
+            onClick={() => setShowVisual((s) => !s)}
+            className="mt-4 text-sm text-blue-400 hover:text-blue-300"
+          >
+            {showVisual ? 'Hide visual' : 'Show visual'}
+          </button>
+          {showVisual && (
+            <VisualComponent
+              problem={{
+                topic: explanation.topic,
+                steps: explanation.steps,
+                finalAnswer: explanation.finalAnswer,
+                marksDistribution: explanation.marksDistribution,
+              }}
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }

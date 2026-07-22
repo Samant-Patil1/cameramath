@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { Camera, RotateCcw, Sparkles, ScanText } from 'lucide-react';
 import { recognizeText } from '../lib/ocr';
 import { solve } from '../lib/solver/engine';
+import { classify } from '../lib/classifier';
 import { buildCameraExplanation } from '../lib/formatter';
 import { saveExplanation } from '../lib/storage';
 import ExplanationView from '../components/ExplanationView';
@@ -15,6 +16,7 @@ export default function CameraScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
   const [explanation, setExplanation] = useState<CameraExplanation | null>(null);
+  const [topicIds, setTopicIds] = useState<{ chapterId: string; topicId: string } | null>(null);
 
   const startCamera = useCallback(async () => {
     try {
@@ -68,6 +70,8 @@ export default function CameraScreen() {
 
   const runSolve = () => {
     if (!recognizedText) return;
+    const { chapterId, topicId } = classify(recognizedText);
+    setTopicIds({ chapterId, topicId });
     const solverResult = solve(recognizedText);
     const full = buildCameraExplanation(photo, recognizedText, solverResult);
     setExplanation(full);
@@ -78,6 +82,7 @@ export default function CameraScreen() {
     setPhoto('');
     setExplanation(null);
     setRecognizedText('');
+    setTopicIds(null);
     setError('');
   };
 
@@ -143,7 +148,7 @@ export default function CameraScreen() {
             </>
           )}
 
-          {explanation && <ExplanationView explanation={explanation} />}
+          {explanation && <ExplanationView explanation={explanation} chapterId={topicIds?.chapterId} topicId={topicIds?.topicId} />}
         </div>
       )}
     </div>
